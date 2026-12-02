@@ -1,0 +1,28 @@
+{
+  "companies": [
+    {
+      "company": "Northwind Logistics",
+      "contact": "Maria Chen, VP Operations",
+      "plan": "Growth",
+      "seats": 40,
+      "interest": "Cutting first-response time; evaluating the Salesforce integration",
+      "notes": "Saw 9h-to-40min response-time improvement in the pilot. Open question: whether to add SSO before renewal in Q2."
+    },
+    {
+      "company": "Blue Harbor Health",
+      "contact": "David Okafor, IT Director",
+      "plan": "Enterprise",
+      "seats": 350,
+      "interest": "HIPAA compliance, dedicated hosting, audit logs",
+      "notes": "Compliance review took 6 weeks; security team wants the SOC 2 report under NDA before expansion."
+    },
+    {
+      "company": "Fern & Field",
+      "contact": "Priya Raman, Founder",
+      "plan": "Starter",
+      "seats": 5,
+      "interest": "Shopify integration via Zapier; price sensitivity",
+      "notes": "Security audit pushed them toward Growth for SSO. Budget cycle resets in January."
+    }
+  ]
+}
