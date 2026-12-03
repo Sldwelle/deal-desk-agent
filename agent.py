@@ -2,7 +2,7 @@
 
 Uses the Anthropic SDK with a two-tool loop (search_docs, lookup_crm).
 Requires ANTHROPIC_API_KEY in the environment (or a Streamlit secret).
-Model is configurable via AGENT_MODEL (default: claude-sonnet-4-5).
+Model is configurable via AGENT_MODEL (default: claude-sonnet-5-5).
 """
 import json
 import os
@@ -78,7 +78,8 @@ def run_agent_turn(client, user_msg: str, history: list[dict], data_dir: Path,
     """
     messages = list(history) + [{"role": "user", "content": user_msg}]
     citations: list[str] = []
-    model = os.environ.get("AGENT_MODEL", "claude-sonnet-4-5")
+    model = os.environ.get("AGENT_MODEL", "claude-sonnet-5-5")
+
 
     for _ in range(max_tool_rounds):
         resp = client.messages.create(
