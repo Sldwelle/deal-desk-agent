@@ -12,7 +12,8 @@ from pathlib import Path
 import streamlit as st
 
 from guardrails import check_answerable, format_citations
-from tools import draft_followup, lookup_crm, search_docs
+from retrieval import search as search_docs
+from tools import draft_followup, lookup_crm
 
 DATA_DIR = Path(__file__).parent / "sample_data"
 

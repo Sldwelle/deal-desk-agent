@@ -1,19 +1,23 @@
 """Guardrails: refuse to answer outside the docs; keep citations attached."""
-from pathlib import Path
-
-from tools import search_docs
+from semantic import MIN_SCORE
 
 
-def check_answerable(query: str, hits: list[dict], min_hits: int = 1) -> tuple[bool, str]:
+def check_answerable(
+    query: str, hits: list[dict], min_hits: int = 1, min_score: float = MIN_SCORE
+) -> tuple[bool, str]:
     """Decide whether retrieval supports answering.
 
-    Returns (answerable, reason). The refusal path is the demo's
-    differentiator — buyers ask how hallucination is controlled.
-    TODO(build day): add a real relevance threshold once embeddings land.
+    Returns (answerable, reason). Retrieval already drops everything below
+    MIN_SCORE, so this is the second gate: it also checks that the top hit
+    carries a confidence score, which keeps the refusal path honest even if a
+    retriever returns unfiltered hits.
     """
     if not hits or len(hits) < min_hits:
         return False, "no document section scored above threshold"
-    return True, f"{len(hits)} relevant sections found"
+    top = hits[0].get("_score")
+    if top is not None and top < min_score:
+        return False, f"top hit scored {top:.3f}, below {min_score:.2f}"
+    return True, f"{len(hits)} section(s) above threshold"
 
 
 def format_citations(citations: list[str]) -> str:

@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 import tools
+from retrieval import search as retrieve
 
 SYSTEM_PROMPT = """You are the deal-desk assistant for Acme Platform, helping a sales rep answer customer questions.
 
@@ -58,7 +59,7 @@ def get_client():
 def _dispatch(name, args, data_dir):
     """Run a local tool and return (result_text, citations)."""
     if name == "search_docs":
-        hits = tools.search_docs(args.get("query", ""), data_dir)
+        hits = retrieve(args.get("query", ""), data_dir)
         cites = [f"{h['doc']} — {h['section']}" for h in hits]
         return json.dumps(hits, indent=1), cites
     if name == "lookup_crm":

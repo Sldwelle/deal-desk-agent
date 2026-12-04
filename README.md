@@ -27,7 +27,7 @@ Model: `claude-sonnet-5-5` via the `AGENT_MODEL` env var. Pinned deliberately �
 
 ```
 Rep question ──▶ Claude agent (system prompt: answer ONLY from docs, cite, refuse)
-                   ├─ tool: search_docs(query)  → semantic.py embeddings → passages + {doc, section} citations
+                   ├─ tool: search_docs(query)  → semantic.py (TF-IDF + cosine) → passages + {doc, section} citations
                    └─ tool: lookup_crm(company) → account record → email draft (human review)
 ```
 
@@ -42,7 +42,7 @@ draft-only (never sent).
 
 ## What breaks (the interview answer)
 
-- **Retrieval is now semantic, but not production-grade.** `semantic.py` replaced keyword matching; on the 10-question eval it scores 10/10 top-1 where keyword scored 2/10. It's still a local embedding pass over a small corpus — production wants a vector DB with hybrid (BM25 + dense) search and reranking. I also tried hashed-vector cosine as a cheap shortcut: it failed 8/10 until I fixed the IDF weighting, which is exactly the kind of thing an eval harness catches and a demo doesn't.
+- **Retrieval is vector-space, not neural.** `semantic.py` ranks sections with sparse TF-IDF vectors + cosine similarity and a calibrated refusal threshold (`MIN_SCORE = 0.12`). On the 10-question eval the expected section is the exact top-1 hit for all 8 answerable questions, and both off-docs questions return zero hits. Measured keyword baseline: 6/8 in the top 3, 1/8 top-1. It is still **lexical** — a paraphrase with no shared vocabulary misses, which is why there is a small hand-written synonym table (SSO → "single sign-on"). Production wants a vector DB with hybrid (BM25 + dense) search, a real encoder or query rewrite in place of that table, and reranking.
 - **Evaluation is a 10-question smoke test, not a regression suite.** `eval.py` checks citation coverage and the refusal path; it passes 10/10. Production wants this in CI with a growing case set, especially for refusal — the failure that loses trust fastest is a confident answer with no source.
 - **No auth or tenancy**: CRM is a JSON file; production uses scoped API access.
 - **Cost**: ~2 tool calls + short context per question; a few dollars total in development.
