@@ -51,5 +51,4 @@ draft-only (never sent).
 
 Supabase-backed CRM, hybrid retrieval with reranking, eval-in-CI with a larger
 case set, and a "first 30 days as your SE" one-pager tied to this demo.
-Supabase-backed CRM, hybrid retrieval with reranking, eval-in-CI with a larger
-case set, and a "first 30 days as your SE" one-pager tied to this demo.
+
